@@ -1,0 +1,44 @@
+English Lab｜Windows V6.26 與 iPhone 網頁版 1.0 使用教學
+=====================================================
+
+【一、Windows 電腦版】
+1. 下載 EnglishLab_Windows_V6.26.zip，解壓縮到自己的資料夾（不要直接在 ZIP 內執行）。
+2. 安裝 Python 3.10 或更新版本：https://www.python.org/downloads/windows/ 。安裝時選擇 Add Python to PATH 並保留 Tcl/Tk。
+3. 雙擊 start.bat。若找不到 py，開啟 CMD，切換到該資料夾，執行 python main.py。
+4. 已有 English Lab 的使用者，只需把新版 main.py 放入原資料夾，保留自己的 words.json 與 progress.json；不要用分享包的題庫覆蓋已擴充的題庫。
+5. 選擇題庫、難度、學習模式，按開始。場合可從設定／工具選擇。基本練習不需要 AI API。
+
+【二、第一次申請個人的 Gemini API Key】
+1. 開啟 https://aistudio.google.com/apikey ，登入自己的 Google 帳號。
+2. 建立 API Key，選擇自己的 Google Cloud 專案。確認該專案與模型可使用免費額度；如想付費則自行設定計費並管理預算。
+3. 複製金鑰，不要傳給其他人、不要貼到聊天室、不要寫入分享版程式。
+4. Windows：選擇想練習的題庫、A1–C2 難度和場合，按更新題庫。貼上自己的 API Key，勾選「記住金鑰（Windows 帳戶加密）」，按「儲存金鑰設定」或開始生成。下次可自動載入。
+5. 預設／沿用上次模型；查詢模型可看到支援文字生成的清單，但不代表有生成權限或免費額度。建議使用你已成功測試的 Flash 或 Flash-Lite 文字模型。
+6. 第一次建議新增 5 個字詞，每批 5 個，每字 2 個例句；確定正常後再提高數量。更新時可隱藏視窗並繼續練習。
+7. 清除金鑰：設定／工具 → 清除已記憶 Gemini 金鑰。若使用環境變數 GEMINI_API_KEY，需要自行移除環境變數。
+Windows 金鑰以 DPAPI 加密儲存於 %LOCALAPPDATA%\EnglishLab\gemini-key.dpapi，不在分享資料夾內。不是絕對防護：同一 Windows 使用者權限下執行的惡意程式仍可能取得金鑰。
+
+【三、iPhone 網頁版】
+這是可自行部署的 PWA 原型，並非 App Store 安裝包，也沒有已上線網址。使用 HTML、CSS、JavaScript；不需在 iPhone 安裝 Python。
+部署：解壓 EnglishLab_iPhone_Web.zip，把其中 index.html、app.js、style.css、words.json、manifest.webmanifest、sw.js、兩個 icon PNG 一起上傳到自己信任且能提供 HTTPS 的靜態網站主機（例如自己管理的 GitHub Pages 或其他靜態主機）。不要上傳 progress.json 或金鑰。若公開部署，教材與程式碼可能公開，請先確認願意分享。
+電腦預覽：在解壓資料夾內開啟終端，執行 python -m http.server 8000 ，然後用瀏覽器開啟 http://localhost:8000 。不要直接雙擊 index.html（瀏覽器可能封鎖本機讀取題庫）。此本機預覽網址不是朋友手機可直接使用的網址。
+iPhone：用 Safari 開啟部署後的 HTTPS 網址 → 分享 → 加入主畫面 → 若有「以網頁 App 開啟」選項就開啟 → 加入。
+基本填空：選題庫、難度、場合 → 開始練習。輸入框嵌入句子，按確認或 Enter，提示兩階段，答對後朗讀；點普通字詞可開 Google 翻譯網頁。拼字紅綠提示在輸入框下方。
+生成題庫：在網頁版按更新題庫，貼自己的 Gemini API Key、選模型、確認費用、開始生成。每批完成後合併本機題庫並刷新熟練度。金鑰只保留於本次頁面，重新載入要重新貼上。手機版採非串流批次請求，不等同 Windows 串流版；iOS 切到背景可能暫停請求。不要將金鑰寫在網站程式碼、網址、公開資料庫。瀏覽器直接連 Gemini 是個人測試設計，不適合公開商業服務；請只在自己信任、可審查程式碼的站點使用。若將來公開發行，應改成經驗證的後端代理與安全憑證管理。Google 也建議正式產品不要把金鑰暴露於客戶端。若瀏覽器 CORS 或 API 限制擋住請求，可先用 Windows 版生成，再匯入手機。
+第一次連線完整載入後，離線練習依瀏覽器快取及語音支援而定；生成與線上翻譯需網路。手機版目前僅填空模式，沒有完整 Windows 聽寫模式、背景持續生成或自動雲端同步。
+
+【四、分享與交換題庫】
+Windows：把 Windows ZIP 傳給朋友即可；若要分享自己最新題庫，設定／工具 → 匯出朋友分享版 ZIP。它只包含 main.py、words.json、啟動檔與教學（若教學檔在資料夾）。
+iPhone：部署後分享可信任的 HTTPS 網址；朋友各自輸入自己的金鑰及保有自己的瀏覽器進度。
+題庫交換：Windows 設定／工具 → 匯入題庫；手機版資料管理 → 匯出／匯入題庫。共用 JSON 格式，合併同 ID、句子及答案完全相同的題目；AI 自動擴充則依目標字詞全題庫去重。不同題庫的同一字詞仍可能有不同 ID，熟練統計按當前範圍的不同字詞去重。
+學習紀錄：progress.json 不要分享給朋友。若自己換設備，可匯出／匯入自己的進度；現有非空紀錄優先，並非雙向自動同步。建議定期匯出並備份，尤其手機瀏覽器資料可能被清理。
+
+【五、免費與付費】
+每個朋友使用自己的 API 專案，額度各自計算。同一專案建立多把 Key 不會增加免費額度。Gemini 聊天版登入／訂閱不等於 API 金鑰或 API 免費額度，不能直接用聊天帳號登入本程式取得額度。沒有整合 OAuth 自動授權。
+模型及定價：https://ai.google.dev/gemini-api/docs/pricing
+額度限制：https://ai.google.dev/gemini-api/docs/rate-limits
+AI Studio：https://aistudio.google.com/
+API 404：模型不存在、無權使用或版本不相容；換可用模型。429：額度或頻率限制，停止並保留已有成果。503：暫時服務異常。付費模型不保證教材正確，請檢查自然用法及翻譯。
+
+【六、測試與限制】
+Windows 版由 V6.25 修改，已完成 Python 語法及 Linux 虛擬視窗啟動測試；Windows DPAPI 加解密、Windows 語音與真實付費／免費 API 尚未實機測試。手機版已通過 JavaScript 語法、773 道題庫格式檢查及填空轉換測試，尚未於 iPhone Safari、實際 HTTPS 部署及 Gemini API 實測。分享包不含個人進度、金鑰、診斷檔。內附 773 道原有題目（427 個不重複英文目標字詞），含先前 AI 生成的 discuss about 等可能不自然用法；保留舊內容不擅自刪改，請以標準用法 discuss a topic 為準。生成難度為近似 CEFR，不是正式測驗認證。
