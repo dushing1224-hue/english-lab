@@ -1,0 +1,10 @@
+﻿English Lab V7.24 / Web V2.12
+本次不新增500個字。
+1. 清理題目、例句、朗讀、匯入與雲端同步的已知異常句尾，包含 .v/.vv/.x/.j/.js/.ju/.s/.y、?v、!v 等；不改題目 ID。
+2. 詳解顯示本級目標與已有且符合句型的替代答案，依難度排序；合理替代答案不記為答錯，仍要求練習本級目標。只有原有替代答案資料的題目才會有跨級比較，不會杜撰同義字。
+3. 電腦版 AI 生成指令恢復選填 alternatives，驗證單一空格、答案與完整例句一致；增加輸出 token 容量。匯入及同步相同題目時可補入有效搭配及替代答案。
+4. 保留既有複習密度、音標、自動登入及學習進度。不須修改 Supabase；雲端資料本身不會被改寫。
+5. 重要：原有版本 AI 本機選字需要 vocabulary_pool.json。這份檔案未在提供的舊 ZIP 或 Library 找到，請從原電腦原資料夾複製。若沒有此檔，仍可練習及同步題庫，但不能使用本機選字 AI 生成。free_examples.json 若已有也請保留（選用）。
+6. 測試僅為語法及離線資料測試，未驗證真實會員、Windows/iPhone 或 Gemini 網路請求。
+
+上傳 index.html、app.js、style.css、sw.js、pronunciation_us.json、CMUdict_LICENSE.txt 至原 GitHub Pages 專案，保留現有 words.json、manifest 及 icons；部署後重新開啟，不要清除瀏覽器資料。
