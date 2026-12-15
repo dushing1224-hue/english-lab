@@ -19,18 +19,16 @@ function learningMetrics(groups){let total=groups.size,seen=0,initial=0,fluent=0
 function metrics(){updateSummary();const root=$('metrics');root.replaceChildren();const l=$('level').value,g=new Map;for(const r of scope(l)){let k=senseId(r);if(!g.has(k))g.set(k,new Map);g.get(k).set(progressId(r),stateFor(progressId(r)))}const m=learningMetrics(g),p=m.seen?100*m.initial/m.seen:0,acc=m.attempts?(100*m.clean/m.attempts).toFixed(0)+'%':'—';const d=document.createElement('div');d.className='metric';d.textContent=`${l} · ${isChoice()?"選擇題":"填空"} 曾獨立答對 ${m.seen?p.toFixed(0)+'%':'—'} · 無提示答對 ${acc}`;const bar=document.createElement('progress');bar.max=100;bar.value=p;d.append(bar,document.createTextNode(`已練 ${m.seen}/${m.total} · 曾答對 ${m.initial} · 雙例熟練 ${m.fluent} · 長期 ${m.longterm}`));root.append(d);let states=[...g.values()].flatMap(x=>[...x.values()]),now=Date.now()/1000,c=reviewClock();let info=document.createElement('div');info.className='metric';info.textContent=`短期待複習 ${states.filter(r=>r.short_review).length}（到期 ${states.filter(r=>reviewPriority(r,c,now)<3).length}） · 長期到期 ${states.filter(r=>reviewPriority(r,c,now)===3).length}`;root.append(info)}
 // Keep one speech request alive, and let keyboard/layout and audio cancellation settle.
 let speechTimer=null,speechRequest=0,activeUtterance=null;
-function stopSpeech(){speechRequest++;clearTimeout(speechTimer);speechTimer=null;if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending||activeUtterance))speechSynthesis.cancel();activeUtterance=null;}
+function stopSpeech(){speechRequest++;clearTimeout(speechTimer);speechTimer=null;if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();activeUtterance=null;}
 function speak(s,automatic=false,wordOnly=false){
  if(!s||!('speechSynthesis' in window))return;const text=cleanSentence(s);if(!text.trim())return;
- const synth=window.speechSynthesis,busy=synth.speaking||synth.pending||!!activeUtterance;stopSpeech();const ticket=speechRequest;
- // Keep the lead-in and the actual sentence in ONE utterance so the audio route cannot restart between them.
- const leadIn=!wordOnly&&read('englishlab-speech-leadin',true);
+ const synth=window.speechSynthesis,busy=synth.speaking||synth.pending;stopSpeech();const ticket=speechRequest;
  const play=()=>{if(ticket!==speechRequest)return;speechTimer=null;
-  const u=new SpeechSynthesisUtterance(leadIn?'Listen. '+text:text);u.lang='en-US';u.rate=1;activeUtterance=u;
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=1;activeUtterance=u;
   u.onend=u.onerror=()=>{if(activeUtterance===u)activeUtterance=null;};
   if(synth.paused)synth.resume();synth.speak(u);
  };
- if(automatic||busy)speechTimer=setTimeout(play,650);else play();
+ if(automatic||busy)speechTimer=setTimeout(play,500);else play();
 }
 
 let backStack=[],forwardStack=[],recentKeys=[];
@@ -100,7 +98,6 @@ function weakRows(){let rows=$('weakScope').value==='all'?fixedPracticeRows(bank
 function refreshWeak(){let rr=weakRows();$('weakCount').textContent=`${rr.length} 字詞 · ${isChoice()?'選擇題':'填空'}`;$('weakList').replaceChildren(...rr.map(x=>{let p=document.createElement('p');p.textContent=x.slice(0,5).join(' · ');return p}))}
 function setupWeak(){let panel=$('weakPanel');$('openWeak').onclick=()=>{setPracticeActions(false);$('dataPanel').hidden=true;$('generation').hidden=true;panel.hidden=false;refreshWeak()};$('closeWeak').onclick=()=>{panel.hidden=true;setPracticeActions(!current)};$('weakScope').onchange=refreshWeak;$('weakKind').onchange=refreshWeak;$('weakPractice').onclick=()=>{$('reviewMode').value=$('weakKind').value;panel.hidden=true;$('start').click()};$('weakExport').onclick=()=>{let rows=[['單字','詞性','中文','難度','狀態','最近弱點日期','例句1','翻譯1','例句2','翻譯2'],...weakRows()],csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='EnglishLab-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}
 async function init(){
- const lead=$('speechLeadIn');lead.checked=read('englishlab-speech-leadin',true);lead.onchange=()=>store('englishlab-speech-leadin',lead.checked);
  density=read("englishlab-review-density","均衡");if(!Object.hasOwn(REVIEW_PROFILES,density))density="均衡";$("reviewDensity").value=density;$("reviewDensity").onchange=()=>{density=$("reviewDensity").value;store("englishlab-review-density",density);metrics()};fetch("pronunciation_us.json").then(r=>r.ok?r.json():{}).then(d=>{pronunciationDB=d;if(current&&done){if(isChoice())showChoiceResult(choiceSelected,false);else showAnswer()}}).catch(()=>{});
  options($('exam'),Object.entries(E));options($('level'),[...levels,'初級','中級','高級'].map(x=>[x,x]));options($('scene'),scenes.map(x=>[x,x]));$('exam').value='WORK';$('level').value='B1';bank=await loadBankDB();stats=read(PK,{});metrics();
  for(const k of ['exam','level','scene','reviewMode'])$(k).onchange=()=>{stopSpeech();clearHistory();current=null;inputs=[];$('sentence').textContent='請按開始練習';$('translation').textContent='';$('answer').replaceChildren();$('marks').replaceChildren();$('choiceOptions').replaceChildren();$('choiceOptions').hidden=true;metrics()};
