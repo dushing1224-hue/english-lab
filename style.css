@@ -14,5 +14,5 @@
 
 #practiceActions[hidden]{display:none!important}#practiceActionsToggle{min-height:26px;font-size:12px;padding:2px 8px;margin:2px 0}#answer:empty{display:none}
 
-/* V2.14: collapse entire action row; toggle shares scope line */
+/* V2.15: collapse entire action row; toggle shares scope line */
 #scopeBar{display:flex;align-items:center;gap:5px;justify-content:space-between;min-width:0}#scopeBar #scopeSummary{flex:1;min-width:0}#scopeBar #practiceActionsToggle{flex:none;min-height:26px;padding:2px 6px;margin:0;font-size:11px;white-space:nowrap}#practiceActions{margin-top:5px;gap:5px}#practiceActions[hidden]{display:none!important;margin:0!important;padding:0!important}#practiceActions button{min-height:32px;padding:3px 6px;font-size:13px}
