@@ -1,7 +1,22 @@
-English Lab Web V2.24 — 配合 Windows V7.34 題庫品質檢查
-覆蓋 index.html、app.js、style.css、sw.js。保留其他全部檔案及已有題庫/進度。
-更新後重新載入網頁（必要時重新整理，等待 service worker 更新）並按題庫同步。
-新增對 quality_rejected 撤銷標記與 quality_v1 不確定答案停用資訊的支援，
-避免舊版 additive merge 重新加入已撤銷答案。明顯矛盾的 AI 備註亦暫停顯示。
-保留原有答題、語音、複習、學習統計介面。沒有新增 API 生成功能。
-已通過 Node 語法和模擬舊資料同步測試；實際手機、雲端仍待測。
+English Lab Web V2.26 — 選擇題答錯後雙語選項
+覆蓋 index.html、app.js、style.css、sw.js；保留其他所有資料及進度。
+答題前純英文；答錯後保留四個按鈕，顯示各選項中文。正解綠色，錯選紅色。
+答對維持原本的閱讀模式，不揭示干擾選項中文。詳答只留正確答案的中文、
+詞性、音標、搭配，不重複四個選項或列跨級答案。填空題不變。
+返回上一題重現當時答題結果，下一題恢復純英文。字義來自題庫，不另呼叫 API。
+已通過 Node 語法及模擬 DOM 正誤、重設/恢復測試；未在實際手機測試版面。
+
+以下為沿用的 V2.25 功能：
+English Lab Web V2.25 — 依句子語境查詞
+覆蓋 index.html、app.js、style.css、sw.js（相同網站目錄）。
+保留 words.json、音標檔、manifest、圖示、既有題庫與學習進度。
+部署後重新載入，必要時重新整理以更新 service worker，並同步題庫。
+點選題中單字時，優先用明確搭配、題庫語境註解、同句字義。
+white cane / walking cane 為手杖，sugar cane 為甘蔗。
+不確定時提供其他語境參考、Google 整句翻譯（受網路及瀏覽器跨域限制，
+若失敗可按整句翻譯網頁連結）；未作答只翻譯挖空句，不揭露答案。
+答題完成後句子單字仍可點選；查詞後可返回詳答。
+同步 Windows V7.35 的 context_glosses 與 quality_v1 顯示修正，
+原題及進度識別維持不變；沒有新增 Gemini API 題庫生成功能。
+已通過 Node 語法及 cane 語境查詞、顯示修正測試；
+實際手機、Google 翻譯服務及 Supabase 尚未即時測試。
