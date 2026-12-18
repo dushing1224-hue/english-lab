@@ -1,3 +1,13 @@
+English Lab Web V2.31 — 語音、語境片語與品質檢查修正
+覆蓋 index.html、app.js、style.css、sw.js，重新整理網頁。保留題庫、瀏覽器網站資料及其他檔案。
+本版修正語音、逐句查詞、品質檢查及異常答案格式，保留 V7.40／V2.30 智慧複習。
+Windows 本機 System.Speech 英文語音：在完整 WAV 前加入約 1.45 秒低音量喚醒訊號及 0.25 秒靜音；依問句／感嘆句／禮貌請求微調語調與速度；系統語音不支援時退回一般合成。
+Web 使用瀏覽器提供的英文語音，優先選可用的 Natural/Neural 或 Google US English。分頁重新取得焦點時延長裝置喚醒，預設 1.2 秒，切回分頁約至少 1.5 秒，可於工具調整。仍受瀏覽器、藍牙及系統聲音引擎限制。
+點擊 interest 或 rates 均顯示 interest rates：利率；central bank、raised interest rates、bring down inflation 等完整詞組優先。既有搭配規則涵蓋點擊的各成分；逐句 AI 品質註解也可新增片語 glosses，本機字典搭配僅作參考，避免假稱語意已核對。
+品質檢查失敗原因：Gemini 回傳英文 target_usage.meaning，但本機要求繁中，導致收到資料卻拒絕。修正 prompt 並允許以已回傳且驗證合格的繁中片語義補位；詳細記錄拒絕原因，品質註解版本升級至3，依需重檢。不需重新執行 SQL。
+舊題庫 16 筆含 | 異常，其中 15 筆在出題時用人工檢查過的正確詞形，1 筆不自然句及其他無法安全判斷的 | 題暫停出題。原始共享題庫、ID 及進度鍵保留；新生成不接受 | 串接詞形。
+已通過 Python/JavaScript 語法、舊題庫16筆、截圖的查詞、WAV 前綴、Gemini 原始回傳相容題目13筆的本機模擬測試。尚未於真實 Windows、手機、藍牙、Gemini 雲端或 Supabase 實際測試；語調是近似調整，非完整情緒式神經語音。
+
 English Lab Web V2.30 — 智慧新舊混合出題與隔日複習
 覆蓋 index.html、app.js、style.css、sw.js，重新整理網頁。保留 words.json、網站其他檔案及瀏覽器學習進度；不要清除網站資料。
 智慧混合出題：新字與舊字一起練；新字依所選難度/分類，舊字與到期題跨全庫（同一考法的進度）。
