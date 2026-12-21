@@ -34,3 +34,5 @@
 #choiceOptions .choice-zh{font-size:12px;margin-top:3px;font-weight:normal}
 
 .memory-aid{margin:8px 0;padding:6px 8px;border:1px solid #d6e2ee;border-radius:8px}.memory-aid summary{color:#1767a5;cursor:pointer;font-weight:600}.memory-aid a{color:#1767a5}.memory-aid p{margin:5px 0}#audioStatus:empty{display:none}
+
+.memory-image{display:block;width:min(100%,360px);height:auto;max-height:270px;object-fit:contain;border-radius:8px;margin:5px auto}.memory-image-slot{color:#526677;font-size:.85rem;margin:4px 0}
