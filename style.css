@@ -36,3 +36,16 @@
 .memory-aid{margin:8px 0;padding:6px 8px;border:1px solid #d6e2ee;border-radius:8px}.memory-aid summary{color:#1767a5;cursor:pointer;font-weight:600}.memory-aid a{color:#1767a5}.memory-aid p{margin:5px 0}#audioStatus:empty{display:none}
 
 .memory-image{display:block;width:min(100%,360px);height:auto;max-height:270px;object-fit:contain;border-radius:8px;margin:5px auto}.memory-image-slot{color:#526677;font-size:.85rem;margin:4px 0}
+
+/* V2.37: revealed answers are visual hints, never actual input. */
+.sentence input.full-hint-preview::placeholder{color:#147a4b;opacity:1;font-weight:600}
+#questionScroll{overflow-anchor:none}
+#practice.reading .sentence{line-height:1.75}
+@media(max-height:600px){#practice.reading .sentence{font-size:19px}}
+/* Show the existing memory image beside the explanation, only when loaded. */
+.answer-layout{min-width:0}
+.answer-copy{min-width:0}
+.answer-layout.has-memory-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:12px;align-items:start}
+.answer-layout .memory-image-slot{min-width:0;margin:0;align-self:start}
+.answer-layout .memory-image{width:100%;max-height:240px;object-fit:contain;margin:0 auto}
+@media(max-width:480px){.answer-layout.has-memory-image{grid-template-columns:minmax(0,1fr);gap:8px}.answer-layout .memory-image{max-width:260px;max-height:200px}}
